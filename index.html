@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ee">
+  <meta name="theme-color" content="#fbfaf7">
   <meta name="description" content="Curigrove is an independent creative studio exploring thoughtful tools for practice, play, and learning. Where curiosity grows.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <title>Curigrove — Where curiosity grows</title>
 </head>
-<body>
+<body class="home">
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -27,7 +27,8 @@
 
   <main id="main">
     <section class="hero shell">
-      <div class="hero-wash" aria-hidden="true"><span class="ridge ridge-far"></span><span class="ridge ridge-near"></span></div>
+      <img class="hero-scenery" src="/images/ink-wash/hero-landscape.webp" width="1500" height="620" alt="" aria-hidden="true" decoding="async" fetchpriority="low">
+      <img class="hero-plum" src="/images/ink-wash/plum-branch.webp" width="640" height="420" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> AN INDEPENDENT CREATIVE STUDIO</div>
         <h1 class="brush-heading">Little ideas,<br> <em>taking root.</em></h1>
@@ -50,40 +51,46 @@
           </div>
           <p>Different experiments, one shared belief: curiosity and small, steady steps can make learning more joyful.</p>
         </div>
-        <div class="project-grid">
-          <article class="project-card panel-music">
-            <div class="card-meta"><span class="project-number">01</span><span class="status">In development</span></div>
-            <div class="project-icon" aria-hidden="true">♪</div>
-            <h3>Music Tree</h3>
-            <p>A gentle, playful companion for building a daily piano practice habit.</p>
-            <div class="card-foot">PRACTICE · MUSIC</div>
-          </article>
-          <article class="project-card panel-go has-lumi">
-            <img class="lumi lumi-lucece" src="/images/lumis/lucece.webp" width="440" height="491" loading="lazy" decoding="async" alt="Lucece, the eldest Lumi, with long coral ears and a strawberry clip, sitting and smiling thoughtfully">
-            <div class="card-meta"><span class="project-number">02</span><span class="status">In development</span></div>
-            <div class="project-icon go-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <h3>Go World</h3>
-            <p class="card-sub">Go / Weiqi learning</p>
-            <p>Thoughtful puzzles and progressive practice for young Go players and their teachers.</p>
-            <div class="card-foot">THINKING · PLAY</div>
-          </article>
-          <article class="project-card panel-molumiya has-lumi">
-            <img class="lumi lumi-lugigi" src="/images/lumis/lugigi.webp" width="440" height="305" loading="lazy" decoding="async" alt="Lugigi, a small Lumi with blue water-patterned ears, leaning forward curiously">
-            <div class="card-meta"><span class="project-number">03</span><span class="status">In creation</span></div>
-            <div class="project-icon" aria-hidden="true">☼</div>
-            <h3>Molumiya</h3>
-            <p>A little world of Lumis, playful characters, stories, and imagination.</p>
-            <div class="card-foot">STORIES · IMAGINATION</div>
-          </article>
-          <article class="project-card panel-blog is-linked">
-            <div class="card-meta"><span class="project-number">04</span><span class="status">Open to read</span></div>
-            <div class="project-icon" aria-hidden="true">✎</div>
-            <h3><a class="card-link" href="/journal/">Blog</a></h3>
-            <p>Notes from the grove: what we're building, what we're learning, and the questions that keep us curious.</p>
-            <div class="card-foot">JOURNAL · NOTES <span aria-hidden="true">→</span></div>
-          </article>
+        <div class="module-collection">
+          <div class="module-grid">
+            <article class="scroll-module accent-pine" tabindex="0" aria-labelledby="module-music-title">
+              <span class="scroll-paper" aria-hidden="true"><img class="scroll-ink" src="/images/ink-wash/bamboo-sprig.webp" width="300" height="300" alt="" decoding="async"><span class="scroll-roll"></span></span>
+              <div class="card-meta"><span class="project-number">01</span><span class="status">In development</span></div>
+              <div class="project-icon" aria-hidden="true">♪</div>
+              <h3 id="module-music-title">Music Tree</h3>
+              <p>A gentle, playful companion for building a daily piano practice habit.</p>
+              <div class="card-foot">PRACTICE · MUSIC</div>
+            </article>
+            <article class="scroll-module accent-ink has-perch" tabindex="0" aria-labelledby="module-go-title">
+              <span class="scroll-paper" aria-hidden="true"><img class="scroll-ink" src="/images/ink-wash/bamboo-sprig.webp" width="300" height="300" alt="" decoding="async"><span class="scroll-roll"></span></span>
+              <img class="lumi lumi-lucece" src="/images/lumis/lucece.webp" width="440" height="491" loading="lazy" decoding="async" alt="Lucece, the eldest Lumi, with long coral ears and a strawberry clip, sitting and smiling thoughtfully">
+              <div class="card-meta"><span class="project-number">02</span><span class="status">In development</span></div>
+              <div class="project-icon go-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <h3 id="module-go-title">Go World</h3>
+              <p class="card-sub">Go / Weiqi learning</p>
+              <p>Thoughtful puzzles and progressive practice for young Go players and their teachers.</p>
+              <div class="card-foot">THINKING · PLAY</div>
+            </article>
+            <article class="scroll-module accent-earth" tabindex="0" aria-labelledby="module-molumiya-title">
+              <span class="scroll-paper" aria-hidden="true"><img class="scroll-ink" src="/images/ink-wash/bamboo-sprig.webp" width="300" height="300" alt="" decoding="async"><span class="scroll-roll"></span></span>
+              <div class="card-meta"><span class="project-number">03</span><span class="status">In creation</span></div>
+              <div class="project-icon" aria-hidden="true">☼</div>
+              <h3 id="module-molumiya-title">Molumiya</h3>
+              <p>A little world of Lumis, playful characters, stories, and imagination.</p>
+              <div class="card-foot">STORIES · IMAGINATION</div>
+            </article>
+          </div>
         </div>
-        <p class="projects-note">The grove is growing. Individual project pages and demos will appear here as they're ready.</p>
+        <div class="grove-shore">
+          <div class="perch perch-rock">
+            <img class="lumi lumi-lugigi" src="/images/lumis/lugigi.webp" width="440" height="305" loading="lazy" decoding="async" alt="Lugigi, a small Lumi with blue water-patterned ears, leaning forward curiously">
+            <img class="perch-stone" src="/images/ink-wash/rock-low.webp" width="520" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <p class="projects-note">The grove is growing. Individual project pages and demos will appear here as they're ready.</p>
+          <div class="perch perch-flowers">
+            <img class="lumi lumi-lunana" src="/images/lumis/lunana.webp" width="480" height="439" loading="lazy" decoding="async" alt="Lunana, a Lumi with long moon-patterned lavender ears, smiling beneath a crescent moon">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -103,18 +110,11 @@
       </div>
     </section>
 
-    <section class="section journal-promo">
-      <div class="shell journal-panel">
-        <div class="journal-copy">
-          <span class="section-kicker">03 / NOTES FROM THE GROVE</span>
-          <h2>Ideas grow better<br><em>when shared.</em></h2>
-          <p>Behind-the-scenes notes on what we're building, what we're learning, and the questions that keep us curious.</p>
-          <a class="text-link" href="/journal/">Visit the journal <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="journal-lumi">
-          <span class="deco-small" aria-hidden="true">small notes<br>big ideas</span>
-          <img class="lumi lumi-lunana" src="/images/lumis/lunana.webp" width="480" height="439" loading="lazy" decoding="async" alt="Lunana, a Lumi with long moon-patterned lavender ears, smiling beneath a crescent moon">
-        </div>
+    <section class="journal-note" aria-labelledby="journal-note-title">
+      <div class="shell journal-note-inner">
+        <h2 id="journal-note-title">From the Journal</h2>
+        <p>Small thoughts, experiments and discoveries along the way.</p>
+        <a class="journal-note-link" href="/journal/">Read the Journal <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>

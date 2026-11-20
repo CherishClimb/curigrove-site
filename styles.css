@@ -1,25 +1,30 @@
-/* Curigrove — "A quiet learning grove" (homepage V3).
-   One shared stylesheet for the homepage, Journal, legal drafts and the legacy redirect page. */
+/* Curigrove — "A quiet learning grove", ink-wash refinement.
+   One shared stylesheet for the homepage, Journal, legal drafts and the legacy redirect page.
+   Homepage artwork and the scroll interaction are scoped to .home / homepage-only classes. */
 
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#f7f5ee;            /* rice-paper ivory: page */
-  --panel:#fbfaf6;         /* light editorial paper: panels */
-  --paper:#f0ede3;         /* warm paper: quiet surfaces */
-  --ink:#26342e;           /* primary text */
+  --bg:#fbfaf7;            /* almost-white rice paper: page */
+  --panel:#fffefb;         /* fine paper: modules and Journal entry */
+  --paper:#f3f2ec;         /* quiet surfaces (footer) */
+  --ink:#26342e;           /* charcoal / deep pine ink: primary text */
   --ink-soft:#3e4c45;      /* long-form reading text */
-  --text-2:#5e6963;        /* secondary text (darkened from #66716b for >=4.5:1 on --paper) */
-  --pine:#678369;          /* large italic accents and decoration (darkened from #728e76 for >=3:1 over the hero wash) */
+  --text-2:#5b6660;        /* secondary text (>=4.5:1 on paper and on the light washes) */
+  --pine:#5f7c63;          /* large italic accents and decoration */
   --pine-text:#4f6b53;     /* small pine text */
   --pine-deep:#34503f;     /* primary button */
-  --tea:#a68c70;           /* decoration only */
-  --tea-text:#76604b;      /* small tea text */
-  --cinnabar:#a85c4b;      /* small seal accents */
+  --sage:#9fb39f;          /* delicate sage, decoration only */
+  --mineral:#7c929c;       /* light mineral blue-gray, decoration only */
+  --tea:#a68c70;           /* muted earth, decoration only */
+  --tea-text:#76604b;      /* small earth text */
+  --cinnabar:#b04a3a;      /* seal accents only: keep very limited */
   --line:rgba(38,52,46,.14);
   --line-soft:rgba(38,52,46,.08);
   --focus:#34503f;
   --radius:10px;
   --ease:cubic-bezier(.2,.7,.3,1);
+  --unroll:cubic-bezier(.22,.61,.36,1);   /* soft, natural paper easing: no overshoot */
+  --unroll-time:.45s;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
@@ -27,12 +32,9 @@
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  background-color:var(--bg);
-  /* very light, uneven paper tone */
-  background-image:radial-gradient(120% 40% at 8% 0,rgba(166,140,112,.07),rgba(166,140,112,0) 60%),radial-gradient(80% 30% at 100% 45%,rgba(114,142,118,.05),rgba(114,142,118,0) 70%);
-}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;background-color:var(--bg)}
+body.home{background-image:url(/images/ink-wash/paper-fibre.webp);background-size:256px 256px}   /* faint rice-paper fibres */
+.home main{overflow-x:clip}   /* scenery reaches the viewport edges without causing horizontal scroll */
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
 img{max-width:100%}
@@ -55,23 +57,20 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 /* ---------- Shared type pieces ---------- */
 .eyebrow,.section-kicker{display:inline-flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--pine-text)}
 .eyebrow-mark{width:9px;height:9px;border-radius:2px;background:var(--cinnabar)}  /* small seal accent */
-.brush-heading{position:relative;width:fit-content}
-.brush-heading::after{content:"";position:absolute;left:4px;bottom:-16px;width:min(280px,62%);height:6px;border-radius:60% 40% 55% 45%/80% 60% 40% 20%;background:linear-gradient(90deg,rgba(38,52,46,.32),rgba(38,52,46,.12) 65%,rgba(38,52,46,0));transform:rotate(-1.2deg)}
 .text-link{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;border-bottom:1px solid var(--pine);padding-bottom:7px}
-.text-link span{margin-left:16px}
 .text-link:hover{color:var(--pine-text)}
 
 /* ---------- Buttons ---------- */
 .button{display:inline-flex;align-items:center;gap:16px;padding:14px 22px;border-radius:6px;font-size:14px;font-weight:600;transition:transform .25s var(--ease),background-color .25s,border-color .25s}
 .button-primary{background:var(--pine-deep);color:var(--panel)}
-.button-ghost{border:1px solid rgba(38,52,46,.28);color:var(--ink)}
+.button-ghost{border:1px solid rgba(38,52,46,.28);color:var(--ink);background:rgba(255,254,251,.72)}
 @media(hover:hover){
   .button:hover{transform:translateY(-2px)}
   .button-primary:hover{background:#29402f}
-  .button-ghost:hover{border-color:var(--ink);background:rgba(251,250,246,.7)}
+  .button-ghost:hover{border-color:var(--ink);background:var(--panel)}
 }
 
-/* ---------- Hero: open introduction ---------- */
+/* ---------- Hero: the opening of an illustrated scroll ---------- */
 .hero{position:relative;display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);grid-template-areas:"lumi copy";column-gap:56px;align-items:end;padding-block:80px 72px}
 .hero-copy{grid-area:copy;position:relative;z-index:1;max-width:640px}
 .hero h1{font-size:clamp(44px,5.4vw,78px);line-height:1.08;letter-spacing:-.015em;margin:26px 0 44px}
@@ -79,63 +78,90 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 .button-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-annotation{display:flex;align-items:center;gap:14px;margin-top:40px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--text-2)}
 .annotation-line{width:34px;height:1px;background:var(--tea)}
-.hero .lumi-lubaumi{grid-area:lumi;width:100%;margin:0 0 -6px -8px}
-/* the one faint landscape wash */
-.hero-wash{position:absolute;z-index:0;top:10px;right:0;width:min(520px,42%);height:290px;pointer-events:none;filter:blur(4px);-webkit-mask-image:radial-gradient(ellipse 72% 85% at 62% 62%,#000 35%,transparent 78%);mask-image:radial-gradient(ellipse 72% 85% at 62% 62%,#000 35%,transparent 78%)}
-.ridge{position:absolute;inset:0}
-.ridge-far{background:linear-gradient(180deg,rgba(114,142,118,.24),rgba(114,142,118,.06) 70%,rgba(114,142,118,0) 96%);clip-path:polygon(0 80%,10% 66%,19% 70%,32% 44%,42% 54%,54% 30%,62% 39%,73% 22%,85% 45%,100% 36%,100% 100%,0 100%)}
-.ridge-near{background:linear-gradient(180deg,rgba(38,52,46,.14),rgba(38,52,46,.03) 70%,rgba(38,52,46,0) 96%);clip-path:polygon(0 100%,0 90%,13% 78%,25% 84%,39% 64%,51% 75%,65% 57%,79% 72%,91% 63%,100% 69%,100% 100%)}
+.hero .lumi-lubaumi{grid-area:lumi;position:relative;z-index:1;width:100%;margin:0 0 -6px -8px}
+/* brushed underline and one non-text seal beside the headline */
+.brush-heading{position:relative;width:fit-content}
+.brush-heading::after{content:"";position:absolute;left:2px;bottom:-20px;width:min(300px,64%);height:13px;background:url(/images/ink-wash/brush-rule.webp) left center/100% 100% no-repeat;opacity:.62;transform:rotate(-1deg)}
+.brush-heading::before{content:"";position:absolute;right:-46px;top:.3em;width:24px;height:29px;border-radius:3px;opacity:.9;
+  background:var(--cinnabar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 29'%3E%3Crect x='2.2' y='2.2' width='19.6' height='24.6' rx='1.6' fill='none' stroke='white' stroke-width='1.3' opacity='.9'/%3E%3Cpath d='M12 23.2C6.6 19.6 6 12.4 12 5.8c6 6.6 5.4 13.8 0 17.4z' fill='white'/%3E%3Cpath d='M12 21.6V9.2M12 15.4l-2.6-2.4M12 18.2l2.6-2.4' stroke='%23b04a3a' stroke-width='1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* scenery: authored ink-wash landscape (images/ink-wash), kept clear of the copy by a soft mask */
+.hero-scenery,.hero-plum{position:absolute;z-index:0;height:auto;pointer-events:none;user-select:none}
+.hero-scenery{top:4px;right:calc(50% - 50vw);width:min(1000px,72vw);-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 40%);mask-image:linear-gradient(90deg,transparent 4%,#000 40%)}
+.hero-plum{top:-4px;left:calc(50% - 50vw);width:min(330px,24vw)}
 
-/* ---------- Sections ---------- */
-.section{padding-block:104px}
+/* ---------- Sections and brush separators ---------- */
+.section{position:relative;padding-block:104px}
 .section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.15;letter-spacing:-.012em;margin:18px 0 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px}
 .section-head p{max-width:360px;margin:0 0 6px;font-size:15px;line-height:1.8;color:var(--text-2)}
-.projects-section{border-top:1px solid var(--line-soft)}
-.projects-section .section-head{margin-bottom:172px}  /* reserved for Lucece on the first row */
+.projects-section::before,.philosophy::before{content:"";position:absolute;top:0;left:50%;width:min(620px,72%);height:22px;transform:translateX(-50%);background:url(/images/ink-wash/brush-rule.webp) center/100% 100% no-repeat;opacity:.3}
+.philosophy::before{width:min(420px,56%);opacity:.24;transform:translateX(-50%) scaleX(-1)}
 
-/* ---------- Project panels ---------- */
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:128px 28px}  /* row gap reserved for Lugigi */
-.project-card{--accent:var(--pine);position:relative;display:flex;flex-direction:column;min-height:300px;padding:30px 34px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(38,52,46,.03)}
-.project-card::before{content:"";position:absolute;left:33px;top:-1px;width:46px;height:2px;border-radius:2px;background:var(--accent)}
-.panel-music{--accent:var(--pine)}
-.panel-go{--accent:var(--ink-soft)}
-.panel-molumiya{--accent:var(--tea)}
-.panel-blog{--accent:var(--cinnabar)}
+/* ---------- Primary modules: a reusable, content-driven collection ---------- */
+/* Each module takes the same rules; the row wraps naturally (3 across on desktop, 2 + 1 on tablets,
+   1 on phones). Add a module by adding another .scroll-module; no slot positions to update. */
+.projects-section .section-head{margin-bottom:40px}
+.module-collection{container-type:inline-size}
+.module-grid{display:flex;flex-wrap:wrap;gap:36px 28px;padding-top:120px}   /* top space: a Lumi rests on a module edge */
+.scroll-module{--accent:var(--pine);--roll:16px;--open:0;position:relative;isolation:isolate;flex:1 1 20rem;display:flex;flex-direction:column;min-height:320px;padding:34px calc(var(--roll) + 30px) 24px 38px;border-radius:4px}
+.accent-pine{--accent:var(--pine)}
+.accent-ink{--accent:var(--ink-soft)}
+.accent-earth{--accent:var(--tea)}
+.scroll-module:focus{outline:none}
+.scroll-module:focus-visible{outline:2px solid var(--focus);outline-offset:7px}
 .card-meta{display:flex;align-items:center;gap:12px}
 .project-number{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--tea-text)}
-.status{border:1px solid var(--line);border-radius:30px;padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap;color:var(--text-2)}
+.status{border:1px solid var(--line);border-radius:30px;padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap;color:var(--text-2);background:var(--panel)}
 .project-icon{display:flex;align-items:center;height:66px;font-family:var(--serif);font-size:34px;color:var(--accent)}
 .go-icon{display:grid;grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);gap:5px;align-content:center}
 .go-icon span{width:13px;height:13px;border-radius:50%;background:var(--ink-soft)}
-.go-icon span:nth-child(2),.go-icon span:nth-child(3){background:var(--panel);border:1px solid var(--text-2)}
-.project-card h3{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.01em}
-.project-card p{margin:0;max-width:380px;font-size:15px;line-height:1.8;color:var(--text-2)}
-.project-card>p:last-of-type{margin-bottom:24px}
-.project-card .card-sub{margin:-4px 0 10px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--tea-text)}
-.card-foot{display:flex;justify-content:space-between;margin-top:auto;padding-top:18px;border-top:1px solid var(--line-soft);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--text-2)}
-.card-foot span{font-size:17px;font-weight:400;letter-spacing:0;color:var(--cinnabar)}
-.projects-note{margin-top:30px;text-align:center;font-size:13px;color:var(--text-2)}
-/* the only linked panel: real link, real affordance */
-.card-link{color:inherit}
-.card-link::after{content:"";position:absolute;inset:0;z-index:3;border-radius:var(--radius)}
-.card-link:focus-visible{outline:none}
-.is-linked{transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background-color .3s}
-.is-linked:focus-within{outline:2px solid var(--focus);outline-offset:4px;background:#fffefa;border-color:rgba(38,52,46,.24)}
-.is-linked:hover h3,.is-linked:focus-within h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-@media(hover:hover){.is-linked:hover{transform:translateY(-3px);background:#fffefa;border-color:rgba(38,52,46,.24);box-shadow:0 16px 32px -20px rgba(38,52,46,.35)}}
+.go-icon span:nth-child(2),.go-icon span:nth-child(3){background:var(--panel);border:1px solid var(--text-2)}   /* stone pattern inside the icon, not layout */
+.scroll-module h3{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.scroll-module p{margin:0;max-width:24rem;font-size:15px;line-height:1.8;color:var(--text-2)}
+.scroll-module>p:last-of-type{margin-bottom:24px}
+.scroll-module .card-sub{margin:-4px 0 10px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--tea-text)}
+.card-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line-soft);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--text-2)}
 
-/* ---------- Lumis: small, placed in the composition, no sticker glow ---------- */
-/* multiply lets the near-white paper margins of the website crops fall into the page paper.
-   Characters rest ON panel edges: only their transparent margin may overlap a border, never fur,
-   and the space above each panel is reserved so text wrapping or zoom cannot push text under them. */
-.lumi{display:block;height:auto;mix-blend-mode:multiply;pointer-events:none;user-select:none}
-.has-lumi .lumi{position:absolute;z-index:1}
-.lumi-lucece{width:150px;left:104px;bottom:calc(100% - 8px)}        /* seated on the upper row's edge */
-.lumi-lugigi{width:180px;right:-12px;bottom:calc(100% - 9px)}      /* exploring between the rows */
+/* The paper-unrolling scroll (decorative layers only; text never moves).
+   Default: fine paper whose right edge is still rolled around a slim paper roll.
+   Open (--open:1, hover on fine pointers or keyboard focus): the roll travels outward while the
+   sheet unrolls behind it, a small ink sprig is revealed and the paper lifts a little. */
+.scroll-paper{position:absolute;inset:0;z-index:-1;pointer-events:none;transform:translateY(calc(var(--open) * -3px));transition:transform var(--unroll-time) var(--unroll)}
+.scroll-paper::before{content:"";position:absolute;inset:0;border-radius:3px;border:1px solid rgba(38,52,46,.1);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,transparent) 0 5px,transparent 5px),url(/images/ink-wash/paper-fibre.webp) 0 0/256px 256px,var(--panel);
+  box-shadow:0 1px 2px rgba(38,52,46,.05),0 calc(10px + var(--open) * 10px) calc(22px + var(--open) * 12px) -20px rgba(38,52,46,calc(.3 + var(--open) * .16));
+  clip-path:inset(-14px calc((1 - var(--open)) * var(--roll)) -40px -14px);
+  transition:clip-path var(--unroll-time) var(--unroll),box-shadow var(--unroll-time) var(--unroll)}
+.scroll-paper::after{content:"";position:absolute;left:37px;top:-1px;width:46px;height:2px;border-radius:2px;background:var(--accent)}   /* project accent stroke */
+.scroll-roll{position:absolute;top:-3px;bottom:-3px;right:calc(var(--roll) - 8px);width:16px;border-radius:8px;
+  background:linear-gradient(90deg,#e4e2da 0,#fffefb 34%,#f5f3ed 62%,#d6d4cb 100%);box-shadow:1px 1px 3px rgba(38,52,46,.16),inset 0 0 0 1px rgba(38,52,46,.06);
+  transform:translateX(calc(var(--open) * var(--roll))) scaleX(calc(1 - var(--open) * .2));transition:transform var(--unroll-time) var(--unroll)}
+.scroll-roll::before{content:"";position:absolute;top:3px;bottom:3px;right:100%;width:30px;background:linear-gradient(270deg,rgba(38,52,46,.075),rgba(38,52,46,0));opacity:calc(1 - var(--open) * .7);transition:opacity var(--unroll-time) var(--unroll)}   /* the curl where the sheet meets the roll */
+.scroll-ink{position:absolute;top:8px;right:calc(var(--roll) + 2px);width:96px;height:auto;opacity:calc(var(--open) * .5);
+  clip-path:inset(0 calc((1 - var(--open)) * 100%) 0 0);transform:translateX(calc(var(--open) * var(--roll) * .75));
+  transition:opacity var(--unroll-time) var(--unroll),clip-path var(--unroll-time) var(--unroll),transform var(--unroll-time) var(--unroll)}
+@media(hover:hover) and (pointer:fine){.scroll-module:hover{--open:1}}
+.scroll-module:focus-visible{--open:1}
+
+/* ---------- Lumis: placed in the painted composition ---------- */
+.lumi{display:block;height:auto;pointer-events:none;user-select:none}
+.has-perch .lumi-lucece{position:absolute;z-index:2;width:136px;right:44px;bottom:calc(100% - 10px)}   /* seated on the scroll's top edge */
+
+/* ---------- The shore below the modules: two Lumis rest beside the water ---------- */
+.grove-shore{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:44px;min-height:200px}
+.grove-shore::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:url(/images/ink-wash/grove-shore.webp) center bottom/max(100%,880px) auto no-repeat;opacity:.85}   /* full-bleed shore; its own edges fade out */
+.perch{flex:none;position:relative}
+.perch-rock{width:clamp(190px,21vw,260px);margin-left:2%}
+.perch-rock .lumi-lugigi{position:relative;z-index:1;width:86%;margin:0 auto -15.5%}   /* paws on the rock's flat top */
+.perch-stone{display:block;width:100%;height:auto}
+.perch-flowers{width:clamp(170px,19vw,240px);margin:0 3% 26px 0}
+.lumi-lunana{width:100%;
+  /* soften the crop's hard scenery edges; the feather stays outside Lunana's outline (about 12-92% x, 13-89% y) */
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
+.projects-note{flex:1 1 220px;align-self:flex-start;max-width:340px;margin:18px 0 0;text-align:center;font-size:13px;line-height:1.7;color:var(--text-2)}
 
 /* ---------- Approach ---------- */
-.philosophy{border-top:1px solid var(--line-soft)}
 .philosophy-inner{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
 .philosophy-intro>p{max-width:440px;margin-top:24px;font-size:16px;line-height:1.9;color:var(--text-2)}
 .sprig{display:block;margin-top:30px;width:120px;height:auto}
@@ -147,19 +173,17 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 .principle h3{margin:0 0 8px;font-size:22px}
 .principle p{margin:0;font-size:15px;line-height:1.75;color:var(--text-2)}
 
-/* ---------- Journal teaser: a quiet ending ---------- */
-.journal-promo{padding-block:0 72px}
-.journal-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:40px;align-items:end;padding-top:72px;border-top:1px solid var(--line)}
-.journal-panel p{max-width:440px;margin-top:24px;font-size:16px;line-height:1.85;color:var(--text-2)}
-.journal-lumi{display:flex;align-items:center;justify-content:flex-end;gap:14px}
-.lumi-lunana{flex:0 1 310px;min-width:0;
-  /* soften the crop's hard scenery edges; the feather stays outside Lunana's outline (about 12-92% x, 13-89% y) */
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
-.deco-small{flex:none;font:italic 18px/1.5 var(--serif);color:var(--tea-text);transform:rotate(-6deg)}
+/* ---------- From the Journal: a discreet editorial entry, not a module ---------- */
+.journal-note{padding-block:8px 104px}
+.journal-note-inner{width:min(560px,calc(100% - 36px));text-align:center}
+.journal-note-inner::before{content:"";display:block;width:150px;height:14px;margin:0 auto 30px;background:url(/images/ink-wash/brush-rule.webp) center/100% 100% no-repeat;opacity:.4}
+.journal-note h2{margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.2;letter-spacing:-.01em}
+.journal-note p{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6;color:var(--text-2)}
+.journal-note-link{display:inline-block;margin-top:20px;font-size:14px;font-weight:600;color:var(--pine-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(79,107,83,.4);transition:color .2s,text-decoration-color .2s}
+.journal-note-link:hover,.journal-note-link:focus-visible{color:var(--ink);text-decoration-color:currentColor}
 
 /* ---------- Footer ---------- */
-.footer{padding:40px 0;border-top:1px solid var(--line);background:rgba(240,237,227,.6)}
+.footer{padding:40px 0;border-top:1px solid var(--line);background:rgba(243,242,236,.7)}
 .footer-inner{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:25px}
 .footer-brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:760;letter-spacing:-.5px}
 .footer-brand img{border-radius:8px}
@@ -195,18 +219,25 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 /* ---------- Legacy redirect page ---------- */
 .redirect-main{padding-block:80px;font-size:17px}
 
+/* ---------- Module collection: one column when two modules no longer fit side by side ---------- */
+@container (max-width:667.98px){
+  .module-grid{padding-top:0;gap:28px}
+  .has-perch{margin-top:132px}   /* only a module that hosts a Lumi reserves the space above it */
+  .scroll-module{min-height:0}
+  .scroll-module p{max-width:none}
+}
+
 /* ---------- Tablet ---------- */
 @media(max-width:1100px){
   .shell{width:min(1100px,calc(100% - 56px))}
   .hero{grid-template-columns:minmax(140px,190px) minmax(0,1fr);column-gap:36px;padding-block:64px 60px}
-  .hero-wash{width:min(460px,44%);height:240px}
-  .project-grid{gap:120px 22px}
-  .project-card{padding:28px 28px 20px}
-  .lumi-lucece{width:136px;left:84px;bottom:calc(100% - 7px)}
-  .lumi-lugigi{width:166px;right:-10px;bottom:calc(100% - 8px)}
-  .projects-section .section-head{margin-bottom:160px}
+  .hero-scenery{top:56px;width:min(700px,64vw);   /* fades left and downward so the copy stays on clean paper */
+    -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 60%),linear-gradient(180deg,#000 50%,transparent 84%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 18%,#000 60%),linear-gradient(180deg,#000 50%,transparent 84%);mask-composite:intersect}
+  .hero-plum{width:min(250px,23vw)}
+  .scroll-module{padding:30px calc(var(--roll) + 24px) 22px 32px}
+  .has-perch .lumi-lucece{width:126px;right:36px}
   .philosophy-inner{gap:56px}
-  .journal-panel{grid-template-columns:1fr;gap:20px}
   .footer-inner{grid-template-columns:1fr 1fr;gap:20px}
 }
 
@@ -217,32 +248,33 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .brand{font-size:21px}
   .brand img{width:31px;height:31px}
   .nav{flex-wrap:wrap;gap:6px 20px;font-size:13px}
-  /* hero: copy first, Lubaumi closes the section on the left; no wash on small screens */
+  /* hero: copy first; Lubaumi closes the section on the left with the landscape behind on the right */
   .hero{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-block:44px 40px}
-  .hero-wash{display:none}
+  .hero-plum{display:none}
+  .hero-scenery{top:auto;bottom:8px;width:min(560px,96vw);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 58%);mask-image:linear-gradient(90deg,transparent 22%,#000 58%);-webkit-mask-composite:source-over;mask-composite:add}
   .hero h1{font-size:clamp(40px,10.5vw,58px);margin:20px 0 38px}
+  .brush-heading::before{right:-40px;width:21px;height:25px}
   .hero-copy>p{font-size:16px}
   .hero-annotation{margin-top:30px}
-  .hero .lumi-lubaumi{width:min(190px,56%);margin:0 0 0 -6px}
+  .hero .lumi-lubaumi{width:min(190px,52%);margin:0 0 0 -6px}
   .section{padding-block:68px}
   .section-head{display:block}
   .section-head p{max-width:560px;margin-top:18px}
-  .projects-section .section-head{margin-bottom:132px}
-  .project-grid{gap:110px 12px}
-  .project-card{padding:24px 18px 18px;min-height:280px}
-  .project-card::before{left:17px}
-  .project-card h3{font-size:24px}
-  .project-card p{font-size:14px;line-height:1.7}
+  .scroll-module{padding:26px calc(var(--roll) + 18px) 18px 26px}
+  .scroll-paper::after{left:25px}
+  .scroll-module h3{font-size:24px}
+  .scroll-module p{font-size:14px;line-height:1.7}
   .card-meta{flex-wrap:wrap;gap:6px 10px}
   .card-foot{letter-spacing:.08em}
-  .lumi-lucece{width:112px;left:68px;bottom:calc(100% - 6px)}
-  .lumi-lugigi{width:150px;right:-6px;bottom:calc(100% - 7px)}
+  .has-perch .lumi-lucece{width:120px;right:30px}
+  .grove-shore{flex-wrap:wrap;justify-content:space-between;row-gap:8px;margin-top:36px}
+  .grove-shore::before{top:auto;height:64px}   /* water lines only: keep the hills from sitting behind the perches */
+  .projects-note{order:-1;flex-basis:100%;max-width:none;margin:0}
+  .perch-rock{width:min(230px,50%);margin-left:0}
+  .perch-flowers{width:min(200px,40%);margin:0 0 18px}
   .philosophy-inner{display:block}
   .principles{margin-top:40px}
-  .journal-promo{padding-block:0 48px}
-  .journal-panel{padding-top:52px}
-  .lumi-lunana{flex-basis:min(230px,62vw)}
-  .deco-small{font-size:16px}
+  .journal-note{padding-block:0 68px}
   .footer-links{flex-wrap:wrap}
   .journal-main{padding-top:44px}
   .back-link{margin-bottom:48px}
@@ -251,19 +283,6 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .journal-lead{font-size:16px}
   .legal-main{padding-top:40px}
 }
-
-/* ---------- Phone: one column, illustrations get their own reserved space ---------- */
-@media(max-width:640px){
-  .project-grid{grid-template-columns:1fr;gap:20px}
-  .projects-section .section-head{margin-bottom:36px}
-  .project-card{min-height:0}
-  .project-card p{max-width:none}
-  /* Lucece sits on the right above Go World, Lugigi on the left above Molumiya */
-  .panel-go{margin-top:120px}
-  .panel-molumiya{margin-top:100px}
-  .lumi-lucece{width:118px;left:auto;right:14px;bottom:calc(100% - 6px)}
-  .lumi-lugigi{width:164px;right:auto;left:64px;bottom:calc(100% - 8px)}
-}
 @media(max-width:450px){
   .nav{width:100%;gap:6px 18px}
   .footer-inner{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
@@ -271,9 +290,11 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .button{padding:13px 17px;font-size:13px}
 }
 
-/* ---------- Reduced motion ---------- */
+/* ---------- Reduced motion: no unrolling or lift; focus stays clearly visible ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .button,.is-linked{transition:none}
-  .button:hover,.is-linked:hover{transform:none}
+  .button,.journal-note-link{transition:none}
+  .button:hover{transform:none}
+  .scroll-module:is(:hover,:focus-visible){--open:0}
+  .scroll-paper,.scroll-paper::before,.scroll-roll,.scroll-roll::before,.scroll-ink{transition:none}
 }
