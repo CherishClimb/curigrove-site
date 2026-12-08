@@ -28,7 +28,6 @@
   <main id="main">
     <section class="hero shell">
       <img class="hero-scenery" src="/images/ink-wash/hero-landscape.webp" width="1500" height="620" alt="" aria-hidden="true" decoding="async" fetchpriority="low">
-      <img class="hero-plum" src="/images/ink-wash/plum-branch.webp" width="640" height="420" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> AN INDEPENDENT CREATIVE STUDIO</div>
         <h1 class="brush-heading">Little ideas,<br> <em>taking root.</em></h1>
@@ -39,7 +38,12 @@
         </div>
         <div class="hero-annotation"><span class="annotation-line" aria-hidden="true"></span> Made with care. Growing one idea at a time.</div>
       </div>
-      <img class="lumi lumi-lubaumi" src="/images/lumis/lubaumi.webp" width="420" height="332" decoding="async" alt="Lubaumi, the youngest Lumi, laughing as he rolls on his back">
+      <div class="perch perch-branch">
+        <img class="perch-bough" src="/images/ink-wash/plum-branch.webp" width="640" height="420" alt="" aria-hidden="true" decoding="async">
+        <img class="perch-shadow" src="/images/ink-wash/contact-wash.webp" width="360" height="72" alt="" aria-hidden="true" decoding="async">
+        <img class="lumi lumi-lubaumi" src="/images/lumis/lubaumi.webp" width="348" height="276" decoding="async" alt="Lubaumi, the youngest Lumi, laughing as he rolls on his back">
+        <img class="perch-front" src="/images/ink-wash/botanical-front.webp" width="560" height="210" alt="" aria-hidden="true" decoding="async">
+      </div>
     </section>
 
     <section class="section projects-section" id="projects">
@@ -53,17 +57,100 @@
         </div>
         <div class="module-collection">
           <div class="module-grid">
-            <article class="scroll-module accent-pine" tabindex="0" aria-labelledby="module-music-title">
+            <a class="scroll-module accent-pine module-link" href="https://music.curigrove.com/" aria-labelledby="module-music-title" aria-describedby="module-music-desc">
               <span class="scroll-paper" aria-hidden="true"><img class="scroll-ink" src="/images/ink-wash/bamboo-sprig.webp" width="300" height="300" alt="" decoding="async"><span class="scroll-roll"></span></span>
               <div class="card-meta"><span class="project-number">01</span><span class="status">In development</span></div>
               <div class="project-icon" aria-hidden="true">♪</div>
               <h3 id="module-music-title">Music Tree</h3>
-              <p>A gentle, playful companion for building a daily piano practice habit.</p>
+              <p id="module-music-desc">A gentle, playful companion for building a daily piano practice habit.</p>
+              <div class="module-cta">
+                <span class="module-cue">Open Music Tree <span aria-hidden="true">→</span></span>
+                <!-- Small ink-wash Music Tree: an original, simplified drawing after the app's flared trunk, two main boughs,
+                     almond "crystal" leaves and a quiet note. Decorative; grows a little on hover / keyboard focus. -->
+                <svg class="mt-tree" viewBox="0 0 120 132" width="88" height="97" aria-hidden="true" focusable="false">
+                  <defs>
+                    <filter id="mt-wash" x="-25%" y="-25%" width="150%" height="150%">
+                      <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="11" result="n"/>
+                      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                      <feGaussianBlur in="d" stdDeviation=".8"/>
+                    </filter>
+                    <filter id="mt-brush" x="-20%" y="-20%" width="140%" height="140%">
+                      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+                      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+                    </filter>
+                  </defs>
+                  <g class="mt-ground" filter="url(#mt-wash)">
+                    <ellipse cx="60" cy="125.5" rx="40" ry="4.6" fill="#6f8072" opacity=".2"/>
+                    <ellipse cx="60" cy="125" rx="17" ry="2.4" fill="#3e4c45" opacity=".26"/>
+                  </g>
+                  <g class="mt-grass" fill="none" stroke="#5f7c63" stroke-linecap="round" stroke-width=".9" opacity=".55" filter="url(#mt-brush)">
+                    <path d="M36 126c1-4 3-7 6-9M40 126c0-3 1-5 2-7M78 126c1-3 3-6 6-8M83 126c0-2 1-4 3-5M47 126c-1-2-3-4-5-5"/>
+                  </g>
+                  <g class="mt-plant">
+                    <g class="mt-wood" filter="url(#mt-brush)">
+                      <path d="M50 125C55 121 57 114 57.5 104C58 94 55.6 86 57.6 76C59 69 58.6 63 59.6 56C61 63 63 69 62.6 76C62 86 64.6 94 63.6 104C63 114 66 121 71 125C66 123.6 63 124 60 125.6C57 124 54 123.6 50 125Z" fill="#54473e" opacity=".9"/>
+                      <path d="M58.8 119C60 108 58.6 96 59.6 86C60.4 76 59.8 66 60 59" fill="none" stroke="#c4a693" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+                      <path d="M62.6 112C62.4 104 61.8 96 62.4 88" fill="none" stroke="#2f2925" stroke-width=".7" stroke-linecap="round" opacity=".4"/>
+                    </g>
+                    <g class="mt-crown">
+                      <g class="mt-washes" filter="url(#mt-wash)">
+                        <path d="M24 64C18 54 24 41 36 37C40 25 54 19 64 23C76 17 92 25 94 37C104 43 104 58 94 64C90 74 75 76 66 72C56 78 41 76 34 72C26 72 22 68 24 64Z" fill="#9fb39f" opacity=".46"/>
+                        <path d="M33 54C31 45 39 38 48 39C53 30 66 28 72 34C80 32 89 38 88 46C92 52 88 58 82 58C76 62 66 59 60 61C52 63 43 62 38 60C34 59 33 57 33 54Z" fill="#8aa58c" opacity=".26"/>
+                        <path d="M40 58C38 48 46 40 56 41C64 34 78 38 80 47C88 51 86 62 77 63C70 68 58 66 52 64C45 66 40 63 40 58Z" fill="#7c929c" opacity=".2"/>
+                        <path d="M27 66C27 60 33 57 39 60C44 61 45 67 40 69C35 71 28 70 27 66ZM84 58C86 53 93 52 96 56C99 60 96 64 91 64C87 64 83 62 84 58Z" fill="#5f7c63" opacity=".22"/>
+                        <path d="M24 64C18 54 24 41 36 37C40 25 54 19 64 23C76 17 92 25 94 37C104 43 104 58 94 64C90 74 75 76 66 72C56 78 41 76 34 72C26 72 22 68 24 64Z" fill="none" stroke="#5f7c63" stroke-width=".8" opacity=".2"/>
+                      </g>
+                      <g class="mt-boughs" fill="none" stroke="#54473e" stroke-linecap="round" filter="url(#mt-brush)">
+                        <path d="M58.6 88C52 82 45 76 36 68" stroke-width="3"/>
+                        <path d="M36 68C32 64 29 62 25 61" stroke-width="1.4"/>
+                        <path d="M61.8 82C68 76 75 71 85 64" stroke-width="2.8"/>
+                        <path d="M85 64C89 61 92 60 96 60" stroke-width="1.3"/>
+                        <path d="M59.4 71C55 65 52 58 48 50" stroke-width="1.8"/>
+                        <path d="M60.6 67C64 61 68 56 73 49" stroke-width="1.7"/>
+                        <path d="M60 60C60.6 52 59.6 45 60.4 37" stroke-width="1.5"/>
+                        <path d="M45 75C42 72 41 70 42 66M75 71C78 69 79 67 79 64M48 50C44 48 40 48 36 48M73 49C78 46 82 45 86 46" stroke-width=".9"/>
+                      </g>
+                      <g class="mt-dots" fill="#34503f" opacity=".5">
+                        <ellipse cx="51" cy="79" rx="1.1" ry=".7"/><ellipse cx="44.5" cy="73" rx=".9" ry=".6"/><ellipse cx="69" cy="76" rx="1" ry=".65"/>
+                        <ellipse cx="78" cy="70.5" rx=".8" ry=".55"/><ellipse cx="55" cy="61" rx=".8" ry=".55"/><ellipse cx="64.5" cy="58" rx=".9" ry=".6"/>
+                        <ellipse cx="58.4" cy="96" rx=".9" ry=".6"/>
+                      </g>
+                      <g class="mt-leaves" filter="url(#mt-brush)">
+                        <g transform="translate(25 61) rotate(-72)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#79aaa0"/></g>
+                        <g transform="translate(36 48) rotate(-42)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#7f9fbd"/></g>
+                        <g transform="translate(48 50) rotate(-22)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#a89cc6"/></g>
+                        <g transform="translate(60.4 37) rotate(2)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#79aaa0"/></g>
+                        <g transform="translate(73 49) rotate(28)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#d6a5ac"/></g>
+                        <g transform="translate(86 46) rotate(52)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#7f9fbd"/></g>
+                        <g transform="translate(96 60) rotate(78)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#79aaa0"/></g>
+                        <g transform="translate(42 66) rotate(-150)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#a89cc6"/></g>
+                        <g transform="translate(79 64) rotate(150)"><path class="mt-leaf" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#8fae8a"/></g>
+                        <g transform="translate(29 63) rotate(-108)"><path class="mt-leaf mt-leaf-new mt-d1" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#d6a5ac"/></g>
+                        <g transform="translate(54 45) rotate(-12)"><path class="mt-leaf mt-leaf-new mt-d2" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#7f9fbd"/></g>
+                        <g transform="translate(66 42) rotate(18)"><path class="mt-leaf mt-leaf-new mt-d3" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#a89cc6"/></g>
+                        <g transform="translate(91 61) rotate(112)"><path class="mt-leaf mt-leaf-new mt-d4" d="M0 0C-3.8-3.4-4-9.4 0-14C4-9.4 3.8-3.4 0 0Z" fill="#79aaa0"/></g>
+                      </g>
+                      <g class="mt-note" fill="#6f8792" stroke="#6f8792" opacity=".75">
+                        <ellipse cx="101.5" cy="35.5" rx="2.6" ry="1.9" transform="rotate(-22 101.5 35.5)" stroke="none"/>
+                        <path d="M103.8 34.6V25.5c1.8.8 3.6 2.2 3.8 4.6" fill="none" stroke-width=".9" stroke-linecap="round"/>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
               <div class="card-foot">PRACTICE · MUSIC</div>
-            </article>
-            <article class="scroll-module accent-ink has-perch" tabindex="0" aria-labelledby="module-go-title">
+            </a>
+            <article class="scroll-module accent-ink has-perch has-seam" tabindex="0" aria-labelledby="module-go-title">
               <span class="scroll-paper" aria-hidden="true"><img class="scroll-ink" src="/images/ink-wash/bamboo-sprig.webp" width="300" height="300" alt="" decoding="async"><span class="scroll-roll"></span></span>
-              <img class="lumi lumi-lucece" src="/images/lumis/lucece.webp" width="440" height="491" loading="lazy" decoding="async" alt="Lucece, the eldest Lumi, with long coral ears and a strawberry clip, sitting and smiling thoughtfully">
+              <div class="perch perch-scroll">
+                <img class="perch-shadow" src="/images/ink-wash/contact-wash.webp" width="360" height="72" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="lumi lumi-lucece" src="/images/lumis/lucece.webp" width="300" height="331" loading="lazy" decoding="async" alt="Lucece, the eldest Lumi, with long coral ears and a strawberry clip, sitting and smiling thoughtfully">
+              </div>
+              <div class="perch perch-seam perch-rock">
+                <img class="perch-stone" src="/images/ink-wash/rock-low.webp" width="560" height="220" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="perch-shadow" src="/images/ink-wash/contact-wash.webp" width="360" height="72" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="lumi lumi-lugigi" src="/images/lumis/lugigi.webp" width="400" height="279" loading="lazy" decoding="async" alt="Lugigi, a small Lumi with blue water-patterned ears, leaning forward curiously">
+              </div>
               <div class="card-meta"><span class="project-number">02</span><span class="status">In development</span></div>
               <div class="project-icon go-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               <h3 id="module-go-title">Go World</h3>
@@ -82,13 +169,12 @@
           </div>
         </div>
         <div class="grove-shore">
-          <div class="perch perch-rock">
-            <img class="lumi lumi-lugigi" src="/images/lumis/lugigi.webp" width="440" height="305" loading="lazy" decoding="async" alt="Lugigi, a small Lumi with blue water-patterned ears, leaning forward curiously">
-            <img class="perch-stone" src="/images/ink-wash/rock-low.webp" width="520" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          </div>
           <p class="projects-note">The grove is growing. Individual project pages and demos will appear here as they're ready.</p>
           <div class="perch perch-flowers">
-            <img class="lumi lumi-lunana" src="/images/lumis/lunana.webp" width="480" height="439" loading="lazy" decoding="async" alt="Lunana, a Lumi with long moon-patterned lavender ears, smiling beneath a crescent moon">
+            <img class="perch-back" src="/images/ink-wash/botanical-back.webp" width="600" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="perch-shadow" src="/images/ink-wash/contact-wash.webp" width="360" height="72" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="lumi lumi-lunana" src="/images/lumis/lunana.webp" width="420" height="397" loading="lazy" decoding="async" alt="Lunana, a Lumi with long moon-patterned lavender ears, sitting among grasses and smiling gently">
+            <img class="perch-front" src="/images/ink-wash/botanical-front.webp" width="560" height="210" alt="" aria-hidden="true" loading="lazy" decoding="async">
           </div>
         </div>
       </div>

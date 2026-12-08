@@ -1,4 +1,4 @@
-/* Curigrove — "A quiet learning grove", ink-wash refinement.
+/* Curigrove â€” "A quiet learning grove", ink-wash refinement.
    One shared stylesheet for the homepage, Journal, legal drafts and the legacy redirect page.
    Homepage artwork and the scroll interaction are scoped to .home / homepage-only classes. */
 
@@ -78,16 +78,15 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 .button-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-annotation{display:flex;align-items:center;gap:14px;margin-top:40px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--text-2)}
 .annotation-line{width:34px;height:1px;background:var(--tea)}
-.hero .lumi-lubaumi{grid-area:lumi;position:relative;z-index:1;width:100%;margin:0 0 -6px -8px}
+.hero .perch-branch{grid-area:lumi;z-index:1;margin:0 0 -6px -8px}
 /* brushed underline and one non-text seal beside the headline */
 .brush-heading{position:relative;width:fit-content}
 .brush-heading::after{content:"";position:absolute;left:2px;bottom:-20px;width:min(300px,64%);height:13px;background:url(/images/ink-wash/brush-rule.webp) left center/100% 100% no-repeat;opacity:.62;transform:rotate(-1deg)}
 .brush-heading::before{content:"";position:absolute;right:-46px;top:.3em;width:24px;height:29px;border-radius:3px;opacity:.9;
   background:var(--cinnabar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 29'%3E%3Crect x='2.2' y='2.2' width='19.6' height='24.6' rx='1.6' fill='none' stroke='white' stroke-width='1.3' opacity='.9'/%3E%3Cpath d='M12 23.2C6.6 19.6 6 12.4 12 5.8c6 6.6 5.4 13.8 0 17.4z' fill='white'/%3E%3Cpath d='M12 21.6V9.2M12 15.4l-2.6-2.4M12 18.2l2.6-2.4' stroke='%23b04a3a' stroke-width='1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 /* scenery: authored ink-wash landscape (images/ink-wash), kept clear of the copy by a soft mask */
-.hero-scenery,.hero-plum{position:absolute;z-index:0;height:auto;pointer-events:none;user-select:none}
+.hero-scenery{position:absolute;z-index:0;height:auto;pointer-events:none;user-select:none}
 .hero-scenery{top:4px;right:calc(50% - 50vw);width:min(1000px,72vw);-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 40%);mask-image:linear-gradient(90deg,transparent 4%,#000 40%)}
-.hero-plum{top:-4px;left:calc(50% - 50vw);width:min(330px,24vw)}
 
 /* ---------- Sections and brush separators ---------- */
 .section{position:relative;padding-block:104px}
@@ -102,8 +101,8 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
    1 on phones). Add a module by adding another .scroll-module; no slot positions to update. */
 .projects-section .section-head{margin-bottom:40px}
 .module-collection{container-type:inline-size}
-.module-grid{display:flex;flex-wrap:wrap;gap:36px 28px;padding-top:120px}   /* top space: a Lumi rests on a module edge */
-.scroll-module{--accent:var(--pine);--roll:16px;--open:0;position:relative;isolation:isolate;flex:1 1 20rem;display:flex;flex-direction:column;min-height:320px;padding:34px calc(var(--roll) + 30px) 24px 38px;border-radius:4px}
+.module-grid{--col-gap:28px;display:flex;flex-wrap:wrap;gap:36px var(--col-gap);padding-top:132px}   /* top space: Lumis rest on and between module edges */
+.scroll-module{--accent:var(--pine);--roll:16px;--open:0;position:relative;z-index:1;isolation:isolate;flex:1 1 20rem;display:flex;flex-direction:column;min-height:320px;padding:34px calc(var(--roll) + 30px) 24px 38px;border-radius:4px}
 .accent-pine{--accent:var(--pine)}
 .accent-ink{--accent:var(--ink-soft)}
 .accent-earth{--accent:var(--tea)}
@@ -143,23 +142,74 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 @media(hover:hover) and (pointer:fine){.scroll-module:hover{--open:1}}
 .scroll-module:focus-visible{--open:1}
 
-/* ---------- Lumis: placed in the painted composition ---------- */
-.lumi{display:block;height:auto;pointer-events:none;user-select:none}
-.has-perch .lumi-lucece{position:absolute;z-index:2;width:136px;right:44px;bottom:calc(100% - 10px)}   /* seated on the scroll's top edge */
+/* ---------- A linked module (Music Tree): the whole scroll is one native link ----------
+   The <a> is the .scroll-module itself, so it keeps the same layout, scroll unrolling and single focus stop.
+   A reserved row above the foot rule holds the visible cue and a small ink-wash tree whose roots rest on the
+   rule. The tree is driven by its own --grow (independent of the scroll's --open): on hover (fine pointers) or
+   keyboard focus it grows a little from the roots and unfolds four more leaves. Touch shows the resting tree. */
+.module-link{--grow:0;--grow-time:.55s;cursor:pointer}
+.module-link>p:last-of-type{margin-bottom:12px}
+.module-cta{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.module-link .card-foot{margin-top:0}
+.module-cue{margin-bottom:14px;font-size:14px;font-weight:600;line-height:1.5;color:var(--pine-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(79,107,83,.4);transition:color .2s,text-decoration-color .2s}
+.module-link:is(:hover,:focus-visible) .module-cue{color:var(--ink);text-decoration-color:currentColor}
+.mt-tree{flex:none;display:block;width:88px;height:auto;margin:0 -4px -3px 0;overflow:visible;pointer-events:none;user-select:none}
+.mt-leaf{stroke:rgba(38,52,46,.3);stroke-width:.45;fill-opacity:.86}
+.mt-plant,.mt-crown{transform-box:view-box;transition:transform var(--grow-time) var(--unroll)}
+.mt-plant{transform-origin:60px 125px;transform:scale(calc(.9 + var(--grow) * .1))}                /* anchored at the roots */
+.mt-crown{transform-origin:60px 70px;transform:scale(calc(.95 + var(--grow) * .05))}               /* the crown opens a touch more */
+.mt-leaf-new{transform-box:fill-box;transform-origin:50% 100%;opacity:var(--grow);
+  transform:scale(var(--grow)) rotate(calc((1 - var(--grow)) * -30deg));
+  transition:transform .42s var(--unroll),opacity .42s var(--unroll)}
+.module-link:is(:hover,:focus-visible) .mt-d2{transition-delay:.04s}
+.module-link:is(:hover,:focus-visible) .mt-d3{transition-delay:.08s}
+.module-link:is(:hover,:focus-visible) .mt-d4{transition-delay:.12s}   /* last leaf settles at .54s */
+@media(hover:hover) and (pointer:fine){.module-link:hover{--grow:1}}
+.module-link:focus-visible{--grow:1}
 
-/* ---------- The shore below the modules: two Lumis rest beside the water ---------- */
-.grove-shore{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:44px;min-height:200px}
+/* ---------- Lumis: inhabitants of the painting ----------
+   One reusable perch component. The Lumi (a transparent website derivative of its original sheet) and its
+   own little scene (back planting, painted contact wash, foreground planting or bough) share one grid cell and
+   are anchored to its bottom edge. Every offset is a percentage of the perch width, so each scene keeps its
+   proportions at any size and the perch can sit in any flow: a scroll edge, a shore, a hero column. */
+.lumi{display:block;height:auto;pointer-events:none;user-select:none}
+.perch{display:grid;position:relative;isolation:isolate;pointer-events:none}
+.perch>img{grid-area:1/1;align-self:end;justify-self:start;display:block;height:auto;max-width:none;user-select:none}
+.perch-back{z-index:0}
+.perch-shadow{z-index:1}
+.perch>.lumi{z-index:2}
+.perch-front{z-index:3}
+/* Lubaumi rests beneath a plum bough, on a low tuft of grass */
+.perch-bough{width:150%;margin:0 0 56% -80%}
+.perch-branch .perch-shadow{width:84%;margin:0 0 -3% 8%}
+.perch-branch .lumi-lubaumi{width:84%;margin:0 0 3% 9%}
+.perch-branch .perch-front{width:112%;margin:0 0 -9% -10%;transform:scaleX(-1)}
+/* Lucece sits on the top edge of a scroll; her painted shadow falls on the paper's edge */
+.perch-scroll{position:absolute;z-index:2;right:44px;bottom:calc(100% - 4px);width:132px}
+.perch-scroll .perch-shadow{width:94%;margin:0 0 -5% 2%;opacity:.75}
+.perch-scroll .lumi-lucece{width:100%}
+/* Lugigi stands on an ink-painted rock in the seam between his host module and the module before it.
+   The rock is centred on the column gap and sinks behind both scroll sheets: the host's own paper covers it
+   (perch below the paper inside the host), and the earlier module is stacked above the host (.has-seam).
+   Any module can host it, provided it is never first; in one column it rests in the space above the host. */
+.has-seam{z-index:0}
+.perch-seam{--w:clamp(170px,15vw,196px);--sink:calc(var(--w) * .12);position:absolute;z-index:-2;width:var(--w);
+  bottom:calc(100% - var(--sink));left:calc(var(--col-gap) / -2 - var(--w) / 2)}
+.perch-stone{width:100%}
+.perch-rock .perch-shadow{width:58%;margin:0 0 19.4% 21%}
+.perch-rock .lumi-lugigi{width:76%;margin:0 0 24.6% 12%}
+
+/* ---------- The shore below the modules: Lunana rests beside the water ---------- */
+.grove-shore{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:22px;min-height:200px}
 .grove-shore::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(50% - 50vw);width:100vw;background:url(/images/ink-wash/grove-shore.webp) center bottom/max(100%,880px) auto no-repeat;opacity:.85}   /* full-bleed shore; its own edges fade out */
-.perch{flex:none;position:relative}
-.perch-rock{width:clamp(190px,21vw,260px);margin-left:2%}
-.perch-rock .lumi-lugigi{position:relative;z-index:1;width:86%;margin:0 auto -15.5%}   /* paws on the rock's flat top */
-.perch-stone{display:block;width:100%;height:auto}
-.perch-flowers{width:clamp(170px,19vw,240px);margin:0 3% 26px 0}
-.lumi-lunana{width:100%;
-  /* soften the crop's hard scenery edges; the feather stays outside Lunana's outline (about 12-92% x, 13-89% y) */
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
-.projects-note{flex:1 1 220px;align-self:flex-start;max-width:340px;margin:18px 0 0;text-align:center;font-size:13px;line-height:1.7;color:var(--text-2)}
+.grove-shore .perch{flex:none}
+/* Lunana sits within a low botanical transition: paler grasses behind, a low clump in front of her base */
+.perch-flowers{width:clamp(130px,12vw,158px);margin:0 5% 20px 0}
+.perch-flowers .perch-back{width:160%;margin:0 0 1% -24%}
+.perch-flowers .perch-shadow{width:86%;margin:0 0 -2% 7%}
+.perch-flowers .lumi-lunana{width:100%;margin:0 0 3% 0}
+.perch-flowers .perch-front{width:130%;margin:0 0 -11% -15%}
+.projects-note{flex:1 1 220px;align-self:flex-start;max-width:340px;margin:18px auto 0;text-align:center;font-size:13px;line-height:1.7;color:var(--text-2)}
 
 /* ---------- Approach ---------- */
 .philosophy-inner{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
@@ -222,9 +272,11 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
 /* ---------- Module collection: one column when two modules no longer fit side by side ---------- */
 @container (max-width:667.98px){
   .module-grid{padding-top:0;gap:28px}
-  .has-perch{margin-top:132px}   /* only a module that hosts a Lumi reserves the space above it */
+  .has-perch{margin-top:150px}   /* only a module that hosts a Lumi reserves the space above it */
+  .perch-seam{--w:min(170px,47%);left:0}   /* the seam is now the band between this module and the one above */
   .scroll-module{min-height:0}
   .scroll-module p{max-width:none}
+  .mt-tree{width:76px}
 }
 
 /* ---------- Tablet ---------- */
@@ -234,9 +286,8 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .hero-scenery{top:56px;width:min(700px,64vw);   /* fades left and downward so the copy stays on clean paper */
     -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 60%),linear-gradient(180deg,#000 50%,transparent 84%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 18%,#000 60%),linear-gradient(180deg,#000 50%,transparent 84%);mask-composite:intersect}
-  .hero-plum{width:min(250px,23vw)}
   .scroll-module{padding:30px calc(var(--roll) + 24px) 22px 32px}
-  .has-perch .lumi-lucece{width:126px;right:36px}
+  .perch-scroll{width:126px;right:36px}
   .philosophy-inner{gap:56px}
   .footer-inner{grid-template-columns:1fr 1fr;gap:20px}
 }
@@ -250,13 +301,12 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .nav{flex-wrap:wrap;gap:6px 20px;font-size:13px}
   /* hero: copy first; Lubaumi closes the section on the left with the landscape behind on the right */
   .hero{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-block:44px 40px}
-  .hero-plum{display:none}
   .hero-scenery{top:auto;bottom:8px;width:min(560px,96vw);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 58%);mask-image:linear-gradient(90deg,transparent 22%,#000 58%);-webkit-mask-composite:source-over;mask-composite:add}
   .hero h1{font-size:clamp(40px,10.5vw,58px);margin:20px 0 38px}
   .brush-heading::before{right:-40px;width:21px;height:25px}
   .hero-copy>p{font-size:16px}
   .hero-annotation{margin-top:30px}
-  .hero .lumi-lubaumi{width:min(190px,52%);margin:0 0 0 -6px}
+  .hero .perch-branch{width:min(200px,54%);margin:0 0 0 -6px}
   .section{padding-block:68px}
   .section-head{display:block}
   .section-head p{max-width:560px;margin-top:18px}
@@ -266,12 +316,11 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .scroll-module p{font-size:14px;line-height:1.7}
   .card-meta{flex-wrap:wrap;gap:6px 10px}
   .card-foot{letter-spacing:.08em}
-  .has-perch .lumi-lucece{width:120px;right:30px}
-  .grove-shore{flex-wrap:wrap;justify-content:space-between;row-gap:8px;margin-top:36px}
+  .perch-scroll{width:120px;right:30px}
+  .grove-shore{flex-wrap:wrap;justify-content:space-between;row-gap:8px;margin-top:30px}
   .grove-shore::before{top:auto;height:64px}   /* water lines only: keep the hills from sitting behind the perches */
   .projects-note{order:-1;flex-basis:100%;max-width:none;margin:0}
-  .perch-rock{width:min(230px,50%);margin-left:0}
-  .perch-flowers{width:min(200px,40%);margin:0 0 18px}
+  .perch-flowers{width:min(140px,32%);margin:0 6% 16px auto}
   .philosophy-inner{display:block}
   .principles{margin-top:40px}
   .journal-note{padding-block:0 68px}
@@ -297,4 +346,6 @@ h1 em,h2 em{font-style:italic;color:var(--pine)}
   .button:hover{transform:none}
   .scroll-module:is(:hover,:focus-visible){--open:0}
   .scroll-paper,.scroll-paper::before,.scroll-roll,.scroll-roll::before,.scroll-ink{transition:none}
+  .module-link:is(:hover,:focus-visible){--grow:0}   /* the resting tree stays complete and still */
+  .module-cue,.mt-plant,.mt-crown,.mt-leaf-new{transition:none}
 }
