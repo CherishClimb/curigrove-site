@@ -6,7 +6,7 @@ A lightweight, responsive, accessible studio website. No dependencies, build too
 All site files live in the repository root and are referenced with root-relative paths (for example `/styles.css`), which suits the `www.curigrove.com` custom domain.
 - `index.html` — homepage: hero, three primary project modules (Music Tree, Go World, Molumiya), studio approach, a short "From the Journal" entry. The Music Tree module links to the app at `https://music.curigrove.com/` and contains its small inline-SVG tree
 - `journal/index.html` — the Journal
-- `impressum/index.html`, `datenschutz/index.html` — legal pages (text finalized 7 December 2026; for release gates see below)
+- `impressum/index.html`, `datenschutz/index.html` — legal pages (text finalized 7 December 2026)
 - `index (1).html` — compatibility page that redirects the old `/index%20(1).html` address to `/` without JavaScript
 - `styles.css` — design and responsive layout
 - `site.js` — current copyright year
@@ -37,11 +37,11 @@ Then visit `http://localhost:8000/`, `/journal/`, `/impressum/`, `/datenschutz/`
 - The Journal appears once on the homepage as an unboxed editorial entry after the approach section, plus the navigation and footer links.
 - Check changes at 320, 390, 768 and 1440 px wide and at 200% browser zoom, using the local preview above; hover and Tab through the three modules (Music Tree should be one stop and open the app with Enter), and repeat with reduced motion enabled.
 
-## Before releasing
-- The legal-page text is final as of 7 December 2026. Contact is by e-mail only (`contact@curigrove.com`); the site has no contact form. Finalized text does not mean the release gates have passed: the open contact-route question and the remaining points are in `docs/legal/FINAL-RELEASE-CHECK.md`.
-- The owner has already authorized publishing this site, separately from Music Tree, once its concrete gates pass and the final changes are verified. No further publication confirmation is needed then. Until then, do not publish.
-- Curigrove is intentionally unpublished; its current HTTP 404 is expected and is not a release blocker. Verify live URLs, HTTPS, legal links and actual hosting/device behavior immediately after the first deployment, not as a prerequisite to it.
-- The authorization covers only the reviewed release, not unrelated changes. Do not change the `CNAME`, Pages settings or DNS as part of normal content updates.
+## Release status
+- The legal-page text is final as of 7 December 2026. Contact is by e-mail only (`contact@curigrove.com`); the site has no contact form. On 8 December 2026 the owner decided to keep e-mail as the only contact route for now, confirmed the e-mail test and approved the first Journal entry.
+- The owner approved publishing this site on 8 December 2026, separately from Music Tree. Pushing to `main` publishes the site, so commit only website files there; internal notes (`docs/`, `.ai/`) and the original character sheets (`design-assets/`) stay out of the repository.
+- After each deployment, verify the live URLs, HTTPS and legal links.
+- The approval covers only the reviewed release, not unrelated changes. Do not change the `CNAME`, Pages settings or DNS as part of normal content updates.
 - The Music Tree link points to a separate, already public app; checking that it loads is not a release of this site. The app itself, its hosting and DNS are managed in its own project and are not changed from here.
 
 ## Deploy to GitHub Pages (branch deployment)
@@ -63,7 +63,7 @@ Then visit `http://localhost:8000/`, `/journal/`, `/impressum/`, `/datenschutz/`
 - Porkbun DNS walkthrough: https://kb.porkbun.com/article/64-how-to-connect-your-domain-to-github-pages
 
 ## How to update the site
-- Change wording in `index.html`, `journal/index.html` and the legal pages directly. The supplied first journal entry is *draft starter copy*; revise it to reflect your own voice before publishing.
+- Change wording in `index.html`, `journal/index.html` and the legal pages directly.
 - Only Music Tree links out (to `https://music.curigrove.com/`); the other modules stay informational until their public addresses are verified (see the design notes).
 - To publish additional journal posts without a framework, create files such as `journal/my-new-post.html` and add links in `journal/index.html`. If the journal grows, consider moving to Astro or Eleventy later, but do not add complexity before it is useful.
 - Do not include private family details, names, credentials, API keys, or user records in this public repository.
